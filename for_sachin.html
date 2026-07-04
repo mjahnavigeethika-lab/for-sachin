@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you, sachin 🌸</title>
+<style>
+  :root{
+    --bg-pink: #ffe4ec;
+    --bg-pink-deep: #ffd2e2;
+    --heart-tint: #ffc7dc;
+    --heart-tint-strong: #ffb3d1;
+    --accent: #e6558f;
+    --accent-deep: #c73866;
+    --text-dark: #6b2843;
+    --white-card: rgba(255,255,255,0.55);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(160deg, var(--bg-pink) 0%, var(--bg-pink-deep) 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow-x:hidden;
+    position:relative;
+    color: var(--text-dark);
+  }
+
+  /* floating background hearts, lighter than bg but visible */
+  .heart-field{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+  }
+  .bg-heart{
+    position:absolute;
+    color: var(--heart-tint-strong);
+    opacity:0.55;
+    filter: blur(0.3px);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(10vh) rotate(0deg); }
+    100%{ transform: translateY(-120vh) rotate(25deg); }
+  }
+
+  .screen{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    text-align:center;
+  }
+
+  .hidden{ display:none !important; }
+
+  .card{
+    background: var(--white-card);
+    backdrop-filter: blur(6px);
+    border-radius: 28px;
+    padding: 40px 32px;
+    max-width: 380px;
+    width:100%;
+    box-shadow: 0 8px 32px rgba(199, 56, 102, 0.15);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  h1.title{
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 2.4rem;
+    color: var(--accent-deep);
+    margin: 0 0 6px 0;
+  }
+
+  .subtitle{
+    font-size:0.95rem;
+    color: var(--text-dark);
+    opacity:0.75;
+    margin-bottom: 28px;
+  }
+
+  label{
+    display:block;
+    text-align:left;
+    font-size:0.85rem;
+    margin-bottom:6px;
+    color: var(--accent-deep);
+    font-weight:600;
+  }
+
+  input{
+    width:100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--heart-tint-strong);
+    background: rgba(255,255,255,0.7);
+    font-size:1rem;
+    margin-bottom:18px;
+    outline:none;
+    color: var(--text-dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(230,85,143,0.15);
+  }
+
+  .btn{
+    border:none;
+    padding: 13px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow: 0 6px 18px rgba(199,56,102,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(199,56,102,0.45);
+  }
+  .btn:active{ transform: translateY(0) scale(0.98); }
+
+  .btn-secondary{
+    background: rgba(255,255,255,0.7);
+    color: var(--accent-deep);
+    border: 1.5px solid var(--accent);
+    box-shadow:none;
+  }
+
+  .error-msg{
+    color:#c0325c;
+    font-size:0.85rem;
+    margin: -10px 0 14px 0;
+    min-height: 18px;
+  }
+
+  /* bouquet bloom */
+  .bouquet-wrap{
+    position:relative;
+    width:260px;
+    height:260px;
+    margin: 0 auto 10px auto;
+  }
+  .stem{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform: translateX(-50%);
+    width:6px;
+    height:70px;
+    background: linear-gradient(#7cb87f, #4f8f52);
+    border-radius: 4px;
+  }
+  .bloom-flower{
+    position:absolute;
+    bottom: 55px;
+    width: 46px;
+    height:46px;
+    opacity:0;
+    transform: scale(0) rotate(0deg);
+    animation: bloom 1.1s ease forwards;
+  }
+  .bloom-flower .petal{
+    position:absolute;
+    width:22px;
+    height:30px;
+    background: var(--accent);
+    border-radius: 50% 50% 50% 50%;
+    top:8px;
+    left:12px;
+    transform-origin: bottom center;
+  }
+  .bloom-flower .center{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#ffd76b;
+    border-radius:50%;
+    top:16px;
+    left:16px;
+    z-index:2;
+  }
+  @keyframes bloom{
+    0%{ opacity:0; transform: scale(0) rotate(-15deg); }
+    60%{ opacity:1; transform: scale(1.15) rotate(4deg); }
+    100%{ opacity:1; transform: scale(1) rotate(0deg); }
+  }
+
+  .greeting{
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 2.2rem;
+    color: var(--accent-deep);
+    margin: 8px 0 4px 0;
+  }
+
+  .cutie-btn{
+    margin-top: 18px;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform: scale(1); }
+    50%{ transform: scale(1.06); }
+  }
+
+  .question-text{
+    font-size:1.3rem;
+    font-weight:600;
+    margin-bottom: 26px;
+    color: var(--text-dark);
+    line-height:1.4;
+  }
+
+  .options-row{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+    position:relative;
+    min-height: 60px;
+  }
+
+  #q3-no-btn{
+    position:relative;
+    transition: transform 0.18s ease-out;
+  }
+
+  .result-emoji{
+    font-size: 3rem;
+    margin: 10px 0;
+  }
+
+  .kiss-anim{
+    display:inline-block;
+    animation: kissMove 1.2s ease-in-out infinite;
+  }
+  @keyframes kissMove{
+    0%,100%{ transform: translateY(0) scale(1); }
+    50%{ transform: translateY(-10px) scale(1.15); }
+  }
+
+  .fade-in{
+    animation: fadeIn 0.5s ease both;
+  }
+  @keyframes fadeIn{
+    from{ opacity:0; transform: translateY(10px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .back-link{
+    display:inline-block;
+    margin-top:22px;
+    font-size:0.85rem;
+    color: var(--accent-deep);
+    cursor:pointer;
+    text-decoration: underline;
+    opacity:0.8;
+  }
+  .back-link:hover{ opacity:1; }
+</style>
+</head>
+<body>
+
+<div class="heart-field" id="heartField"></div>
+
+<!-- LOGIN SCREEN -->
+<div class="screen" id="screen-login">
+  <div class="card">
+    <h1 class="title">hi there 🌸</h1>
+    <div class="subtitle">this is just for you, sachin</div>
+    <label for="username">username</label>
+    <input type="text" id="username" placeholder="enter username" autocomplete="off">
+    <label for="password">password</label>
+    <input type="password" id="password" placeholder="enter password" autocomplete="off">
+    <div class="error-msg" id="loginError"></div>
+    <button class="btn" onclick="tryLogin()">open ♡</button>
+  </div>
+</div>
+
+<!-- BOUQUET / GREETING SCREEN -->
+<div class="screen hidden" id="screen-bouquet">
+  <div class="card fade-in">
+    <div class="bouquet-wrap" id="bouquetWrap">
+      <div class="stem"></div>
+    </div>
+    <div class="greeting">hiii babyyyy 🌷</div>
+    <button class="btn cutie-btn" onclick="goTo('screen-q1')">click this cutiee</button>
+  </div>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="screen hidden" id="screen-q1">
+  <div class="card fade-in">
+    <div class="question-text">do you love me? 🥺</div>
+    <div class="options-row">
+      <button class="btn" onclick="goTo('screen-q1-yes')">yes so much</button>
+      <button class="btn btn-secondary" onclick="goTo('screen-q1-no')">no</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen hidden" id="screen-q1-yes">
+  <div class="card fade-in">
+    <div class="result-emoji">🥹</div>
+    <div class="question-text">aww really??</div>
+    <div class="result-emoji kiss-anim">💋</div>
+    <button class="btn" onclick="goTo('screen-q2')" style="margin-top:20px;">next ♡</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="screen-q1-no">
+  <div class="card fade-in">
+    <div class="result-emoji">😾</div>
+    <div class="question-text">why no??</div>
+    <span class="back-link" onclick="goTo('screen-q1')">go back</span>
+  </div>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="screen hidden" id="screen-q2">
+  <div class="card fade-in">
+    <div class="question-text">would you still love me if I was 🐛 (a worm)?</div>
+    <div class="options-row">
+      <button class="btn" onclick="goTo('screen-q2-yes')">ofc babe</button>
+      <button class="btn btn-secondary" onclick="goTo('screen-q2-no')">why would I</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen hidden" id="screen-q2-yes">
+  <div class="card fade-in">
+    <div class="question-text">I love you babee</div>
+    <div class="result-emoji">💋</div>
+    <button class="btn" onclick="goTo('screen-q3')" style="margin-top:20px;">next ♡</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="screen-q2-no">
+  <div class="card fade-in">
+    <div class="question-text">why not?? 🥺</div>
+    <span class="back-link" onclick="goTo('screen-q2')">go back</span>
+  </div>
+</div>
+
+<!-- QUESTION 3 - the trick one -->
+<div class="screen hidden" id="screen-q3">
+  <div class="card fade-in">
+    <div class="question-text">do you want to break up?</div>
+    <div class="options-row" id="q3-row">
+      <button class="btn btn-secondary" id="q3-yes-btn" onclick="goTo('screen-q3-yes')">yes</button>
+      <button class="btn" id="q3-no-btn" onmouseover="dodgeButton()">no</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen hidden" id="screen-q3-yes">
+  <div class="card fade-in">
+    <div class="question-text">ok goodbye</div>
+    <div class="result-emoji">😡</div>
+  </div>
+</div>
+
+<script>
+  // ---- background floating hearts ----
+  const heartField = document.getElementById('heartField');
+  const heartCount = 22;
+  for(let i=0;i<heartCount;i++){
+    const h = document.createElement('div');
+    h.className = 'bg-heart';
+    h.innerHTML = '♥';
+    const size = 14 + Math.random()*26;
+    h.style.fontSize = size + 'px';
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.top = Math.random()*100 + 'vh';
+    const duration = 14 + Math.random()*14;
+    h.style.animationDuration = duration + 's';
+    h.style.animationDelay = (Math.random()*duration) + 's';
+    heartField.appendChild(h);
+  }
+
+  // ---- login logic ----
+  function tryLogin(){
+    const u = document.getElementById('username').value.trim().toLowerCase();
+    const p = document.getElementById('password').value.trim();
+    const err = document.getElementById('loginError');
+
+    if(u === 'sachin kumar' && p === '10082004'){
+      err.textContent = '';
+      goTo('screen-bouquet');
+      setTimeout(spawnBouquet, 200);
+    } else {
+      err.textContent = 'hmm, try again cutie 🌸';
+    }
+  }
+
+  // allow Enter key to submit
+  document.getElementById('password').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ tryLogin(); }
+  });
+
+  // ---- screen navigation ----
+  function goTo(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  // ---- bouquet bloom animation ----
+  function spawnBouquet(){
+    const wrap = document.getElementById('bouquetWrap');
+    // clear old flowers if replayed
+    wrap.querySelectorAll('.bloom-flower').forEach(f => f.remove());
+
+    const positions = [
+      {left: 130, delay: 0, rotate: -18, color: '#e6558f'},
+      {left: 95,  delay: 0.15, rotate: -8, color: '#ff8fb3'},
+      {left: 165, delay: 0.3, rotate: 10, color: '#ff8fb3'},
+      {left: 70,  delay: 0.45, rotate: -25, color: '#c73866'},
+      {left: 190, delay: 0.6, rotate: 22, color: '#c73866'},
+    ];
+
+    positions.forEach(pos => {
+      const flower = document.createElement('div');
+      flower.className = 'bloom-flower';
+      flower.style.left = pos.left + 'px';
+      flower.style.animationDelay = pos.delay + 's';
+      flower.style.setProperty('--rot', pos.rotate + 'deg');
+
+      for(let i=0;i<6;i++){
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.background = pos.color;
+        petal.style.transform = `rotate(${i*60}deg)`;
+        flower.appendChild(petal);
+      }
+      const center = document.createElement('div');
+      center.className = 'center';
+      flower.appendChild(center);
+
+      wrap.appendChild(flower);
+    });
+  }
+
+  // ---- dodging "no" button on question 3 ----
+  function dodgeButton(){
+    const row = document.getElementById('q3-row');
+    const btn = document.getElementById('q3-no-btn');
+    const rowRect = row.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+
+    const maxX = rowRect.width - btnRect.width;
+    const maxY = 80;
+
+    const newX = Math.random() * maxX - (maxX/2);
+    const newY = (Math.random() * maxY) - (maxY/2);
+
+    btn.style.position = 'relative';
+    btn.style.left = newX + 'px';
+    btn.style.top = newY + 'px';
+  }
+</script>
+
+</body>
+</html>
